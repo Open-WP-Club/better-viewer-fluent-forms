@@ -42,6 +42,9 @@ class CFS_Admin_Page {
 
 	public static function register_settings() {
 		register_setting( 'cfs_settings', 'cfs_forms_config', array( 'sanitize_callback' => array( 'CFS_Config', 'sanitize_settings' ) ) );
+		// The settings screen is open to cfs_manage_submissions; without this,
+		// options.php refused the save to anyone without manage_options.
+		add_filter( 'option_page_capability_cfs_settings', static function() { return 'cfs_manage_submissions'; } );
 		register_setting( 'cfs_settings', 'cfs_notify_email', array( 'sanitize_callback' => static function( $value ) { return $value ? '1' : ''; }, 'default' => '1' ) );
 	}
 
@@ -364,7 +367,7 @@ class CFS_Admin_Page {
 		return nl2br( esc_html( $value ) );
 	}
 	private static function scalar_value( $value ) { return is_array( $value ) ? implode( ', ', array_map( array( __CLASS__, 'scalar_value' ), $value ) ) : (string) $value; }
-	private static function csv_value( $value ) { $value = (string) $value; return preg_match( '/^[=+\-@]/', $value ) ? "'" . $value : $value; }
+	private static function csv_value( $value ) { $value = (string) $value; return preg_match( '/^[=+\-@\t\r]/', $value ) ? "'" . $value : $value; }
 	private static function date_display( $date, $time = false ) { $format = $time ? get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) : get_option( 'date_format' ); return mysql2date( $format, $date ); }
 	private static function badge( $status ) { $labels = CFS_Submissions::statuses(); return '<span class="cfs-badge cfs-status-' . esc_attr( $status ) . '">' . esc_html( $labels[ $status ] ?? $labels['new'] ) . '</span>'; }
 	private static function form_tabs( $forms, $active ) { if ( count( $forms ) < 2 ) { return; } echo '<nav class="nav-tab-wrapper cfs-tabs">'; foreach ( $forms as $form ) { $url = add_query_arg( array( 'page' => self::SLUG, 'form_id' => $form['id'] ), admin_url( 'admin.php' ) ); echo '<a class="nav-tab ' . ( $active === $form['id'] ? 'nav-tab-active' : '' ) . '" href="' . esc_url( $url ) . '">' . esc_html( $form['title'] ) . '</a>'; } echo '</nav>'; }
