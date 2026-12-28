@@ -37,8 +37,8 @@ It uses Fluent Forms as the source of truth. Submission responses are never copi
 
 ## Requirements
 
-- WordPress 6.0 or newer recommended
-- PHP 7.4 or newer
+- WordPress 6.8 or newer recommended
+- PHP 8.2 or newer
 - [Fluent Forms](https://wordpress.org/plugins/fluentform/) installed and activated
 
 ## Installation

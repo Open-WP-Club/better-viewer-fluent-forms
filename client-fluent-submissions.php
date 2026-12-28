@@ -7,8 +7,12 @@
  * Author URI: https://openwpclub.com
  * Plugin URI: https://openwpclub.com/plugins/client-fluent-submissions/
  * Version: 1.1.8
- * Requires PHP: 7.4
+ * Requires PHP: 8.2
  * Text Domain: client-fluent-submissions
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Requires at least: 6.8
+ * Domain Path: /languages
  */
 
 defined( 'ABSPATH' ) || exit;
