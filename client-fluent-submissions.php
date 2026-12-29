@@ -6,7 +6,7 @@
  * Author: OpenWPClub.com
  * Author URI: https://openwpclub.com
  * Plugin URI: https://openwpclub.com/plugins/client-fluent-submissions/
- * Version: 1.1.8
+ * Version: 1.2.0
  * Requires PHP: 8.2
  * Text Domain: client-fluent-submissions
  * License: GPL v2 or later
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CFS_VERSION', '1.1.8' );
+define( 'CFS_VERSION', '1.2.0' );
 define( 'CFS_FILE', __FILE__ );
 define( 'CFS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CFS_URL', plugin_dir_url( __FILE__ ) );
