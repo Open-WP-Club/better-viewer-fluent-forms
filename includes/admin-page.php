@@ -46,6 +46,7 @@ class CFS_Admin_Page {
 		// options.php refused the save to anyone without manage_options.
 		add_filter( 'option_page_capability_cfs_settings', static function() { return 'cfs_manage_submissions'; } );
 		register_setting( 'cfs_settings', 'cfs_notify_email', array( 'sanitize_callback' => static function( $value ) { return $value ? '1' : ''; }, 'default' => '1' ) );
+		register_setting( 'cfs_settings', 'cfs_keep_data', array( 'sanitize_callback' => static function( $value ) { return 'yes' === $value ? 'yes' : 'no'; }, 'default' => 'no' ) );
 	}
 
 	public static function assets( $hook ) {
@@ -119,6 +120,7 @@ class CFS_Admin_Page {
 		if ( ! $available_forms ) { echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'No available Fluent Forms forms were found.', 'client-fluent-submissions' ) . '</p></div>'; }
 		echo '<form method="post" action="options.php">'; settings_fields( 'cfs_settings' );
 		echo '<p><label><input type="checkbox" name="cfs_notify_email" value="1" ' . checked( get_option( 'cfs_notify_email', '1' ), '1', false ) . '> ' . esc_html__( 'Send an email notification when a new enquiry is submitted', 'client-fluent-submissions' ) . '</label></p>';
+		echo '<p><label><input type="checkbox" name="cfs_keep_data" value="yes" ' . checked( get_option( 'cfs_keep_data' ), 'yes', false ) . '> ' . esc_html__( 'Keep data when the plugin is deleted', 'client-fluent-submissions' ) . '</label><br><span class="description">' . esc_html__( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'client-fluent-submissions' ) . '</span></p>';
 		echo '<div id="cfs-form-configs">';
 		foreach ( $forms as $id => $config ) { self::settings_row( $id, $config, $available_forms ); }
 		echo '</div><p><button type="button" class="button" id="cfs-add-form" ' . disabled( empty( $available_forms ), true, false ) . '>' . esc_html__( 'Add form', 'client-fluent-submissions' ) . '</button></p>';
