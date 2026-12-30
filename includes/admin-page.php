@@ -169,9 +169,10 @@ class CFS_Admin_Page {
 		if ( ! isset( $forms[ $form_id ] ) ) {
 			$form_id = (int) array_key_first( $forms ); }
 		$config = $forms[ $form_id ];
-		if ( absint( $_GET['submission_id'] ?? 0 ) ) {
-			self::detail( $config, absint( $_GET['submission_id'] ) );
-			return; } // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$submission_id = absint( $_GET['submission_id'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: picks the submission to show.
+		if ( $submission_id ) {
+			self::detail( $config, $submission_id );
+			return; }
 		self::listing( $forms, $config );
 	}
 
@@ -289,13 +290,13 @@ class CFS_Admin_Page {
 
 	private static function request_args() {
 		$args = array(
-			'search'       => sanitize_text_field( $_GET['s'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			'search_field' => sanitize_text_field( $_GET['search_field'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'search'       => sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'search_field' => sanitize_text_field( wp_unslash( $_GET['search_field'] ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			'status'       => sanitize_key( $_GET['status'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			'read'         => sanitize_key( $_GET['read'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			'date_preset'  => sanitize_key( $_GET['date_preset'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			'date_from'    => sanitize_text_field( $_GET['date_from'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			'date_to'      => sanitize_text_field( $_GET['date_to'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'date_from'    => sanitize_text_field( wp_unslash( $_GET['date_from'] ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'date_to'      => sanitize_text_field( wp_unslash( $_GET['date_to'] ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			'page'         => max( 1, absint( $_GET['paged'] ?? 1 ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			'per_page'     => 20,
 		);
@@ -387,7 +388,8 @@ class CFS_Admin_Page {
 				echo '<th class="check-column"><input type="checkbox" name="submission_ids[]" value="' . esc_attr( $item->id ) . '"></th>'; }
 			echo '<td>#' . esc_html( $item->id ) . '</td>';
 			foreach ( $config['columns'] as $key => $label ) {
-				echo '<td>' . self::short_value( self::field_value( $item->cfs_response, $key ) ) . '</td>'; }
+				// short_value() returns esc_html() output.
+				echo '<td>' . self::short_value( self::field_value( $item->cfs_response, $key ) ) . '</td>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<td>' . esc_html( self::date_display( $item->created_at ) ) . '</td><td><a class="button button-secondary' . ( $inline_details ? ' cfs-inline-toggle' : '' ) . '" href="' . esc_url( $url ) . '"' . ( $inline_details ? ' aria-expanded="false"' : '' ) . '>' . esc_html__( 'View', 'client-fluent-submissions' ) . '</a></td></tr>';
 		}
 		echo '</tbody></table></div></form>';
@@ -426,7 +428,8 @@ class CFS_Admin_Page {
 
 	private static function detail_content( $config, $item, $allow_note_form = true ) {
 		$contacts = self::contact_values( $item->cfs_response );
-		echo '<div class="cfs-detail-toolbar"><div class="cfs-meta"><span>' . esc_html__( 'Submitted:', 'client-fluent-submissions' ) . ' ' . esc_html( self::date_display( $item->created_at, true ) ) . '</span>' . self::badge( $item->cfs_status ) . '</div>';
+		// badge() escapes its class and label.
+		echo '<div class="cfs-detail-toolbar"><div class="cfs-meta"><span>' . esc_html__( 'Submitted:', 'client-fluent-submissions' ) . ' ' . esc_html( self::date_display( $item->created_at, true ) ) . '</span>' . self::badge( $item->cfs_status ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( CFS_Submissions::user_can_manage( $config['id'] ) ) {
 			echo '<div class="cfs-status-actions" data-submission="' . esc_attr( $item->id ) . '" data-form="' . esc_attr( $config['id'] ) . '">';
 			foreach ( CFS_Submissions::statuses() as $key => $label ) {
@@ -527,7 +530,8 @@ class CFS_Admin_Page {
 		echo '<section class="cfs-detail-card"><h2>' . esc_html( $title ) . '</h2><dl>';
 		foreach ( $values as $key => $field ) {
 			$shown[ $key ] = true;
-			echo '<div><dt>' . esc_html( $field['label'] ) . '</dt><dd>' . self::full_value( $field['value'] ) . '</dd></div>'; }
+			// full_value() escapes every value it returns (esc_html, esc_url).
+			echo '<div><dt>' . esc_html( $field['label'] ) . '</dt><dd>' . self::full_value( $field['value'] ) . '</dd></div>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</dl></section>';
 	}
 
