@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="client-fluent-submissions.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound" signature="797130edfee06b2c8869d890d20358f1091fbc49"/>
+<violation file="client-fluent-submissions.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound" signature="8a733f3bce3e3a4026ca4daca1e26c23dd620992"/>
+<violation file="client-fluent-submissions.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound" signature="e03e3bed874c14222215f678231ea14d989e66dc"/>
+<violation file="client-fluent-submissions.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound" signature="ef61cb47d8c81c0afbb56c5f479592b865c0440b"/>
+<violation file="client-fluent-submissions.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="includes/admin-page.php" sniff="Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound" signature="5ff356e1a72704ef91c561d8b8b18a02da48ca04"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="fe3b0fa242cd48956ac8c6e1a5da7c02a6e4af45"/>
+<violation file="includes/admin-page.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound" signature="1951ec4b684e2c86c1438954c75de1dbff5342d4"/>
+<violation file="includes/admin-page.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="fe3b0fa242cd48956ac8c6e1a5da7c02a6e4af45"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.EscapeOutput.OutputNotEscaped" signature="22b52f5ac4e3165bce2770f325373d01a304a9f4"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.EscapeOutput.OutputNotEscaped" signature="49bf93a9e9ed4719182d71689fafcbb492ca4f0b"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.EscapeOutput.OutputNotEscaped" signature="d5e45fe1f1fa70fbf316677af00fdadc2aa164bf"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="620ec4a347e43231456f7e778cae0211f25647b0"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="99e0bc8766253fec2c0495e71a3ecac120bc6efa"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.ValidatedSanitizedInput.MissingUnslash" signature="1310aeaa40f99283a2f1e481258986b396a3eab0"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.ValidatedSanitizedInput.MissingUnslash" signature="32062c5cf277b4e95c6b0ff82a653282254a254c"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.ValidatedSanitizedInput.MissingUnslash" signature="558dfd003448bf911b68cacaa3acfa1dafc66131"/>
+<violation file="includes/admin-page.php" sniff="WordPress.Security.ValidatedSanitizedInput.MissingUnslash" signature="ab1d4ea107487ae58c9f84f3fb01ca411f792990"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_fclose" signature="a0446c39754e3f7714b02a53cc07f7a3bfe4d73a"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.AlternativeFunctions.file_system_operations_fwrite" signature="58ce3b7f393cc0ed5cd458762de9b79dac706b72"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="2d1fa47ed63a8c73dab08b2195932d6ff5bfada2"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="5f4b772ff2fa6e43ff85f74ae674d0ca147434de"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="77b47d2e2523d1d4ffe3262db3e758bfb760087f"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="bb65c9edf3b01d29722e282e02feab0d1195d784"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="e6a81b6845af4c918ff43d6be1560d4d119d4aeb"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.Capabilities.Unknown" signature="fef5895b5d5770c217a6d8e820b8b73cd2d79567"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="7787c73247b19aeb6d89c03d583be84da770c4d0"/>
+<violation file="includes/admin-page.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="91d40e5b416a7e18da6019e6827f898743a0c0c4"/>
+<violation file="includes/config.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="52b647ba8c91cd8874f1d6d618df1dae4b2129b8"/>
+<violation file="includes/config.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound" signature="192bf9ee70fe1c9d3889d6c8d74d92a00f31cfe1"/>
+<violation file="includes/config.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound" signature="fdb56e6feb8ccafab9efe8d3325e28b1ef05c534"/>
+<violation file="includes/config.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="52b647ba8c91cd8874f1d6d618df1dae4b2129b8"/>
+<violation file="includes/config.php" sniff="WordPress.WP.I18n.MissingTranslatorsComment" signature="428a23e3096767ecdd56a31b245ed6d28b722614"/>
+<violation file="includes/submissions.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="a254f0345b0c57ea4f863b929474e71761222ea2"/>
+<violation file="includes/submissions.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound" signature="2c131744e6a657bc09960a7968549b17e6ca4d12"/>
+<violation file="includes/submissions.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="a254f0345b0c57ea4f863b929474e71761222ea2"/>
+<violation file="includes/submissions.php" sniff="WordPress.WP.Capabilities.Unknown" signature="0bae402696572f924ceda54d7f5e716d3ad69e6a"/>
+<violation file="includes/submissions.php" sniff="WordPress.WP.Capabilities.Unknown" signature="cbb80e5656b3eef65f7dbd6d7997aead95a48807"/>
+<violation file="uninstall.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound" signature="7c1a1ed70e6ccfa2216efaa5ec6e680b9b3e7750"/>
+<violation file="uninstall.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="ab8e51ac762d649ffcca356107c54ed982979ef1"/>
+<violation file="uninstall.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+</phpcs-baseline>
+

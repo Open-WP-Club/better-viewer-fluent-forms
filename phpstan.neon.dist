@@ -1,0 +1,9 @@
+includes:
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
+	- phpstan-baseline.neon
+
+parameters:
+	paths:
+		- client-fluent-submissions.php
+		- uninstall.php
+		- includes

@@ -28,7 +28,10 @@ require_once CFS_DIR . 'includes/admin-page.php';
 
 register_activation_hook( __FILE__, array( 'CFS_Admin_Page', 'activate' ) );
 
-add_action( 'plugins_loaded', static function() {
-	load_plugin_textdomain( 'client-fluent-submissions', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-	CFS_Admin_Page::init();
-} );
+add_action(
+	'plugins_loaded',
+	static function () {
+		load_plugin_textdomain( 'client-fluent-submissions', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		CFS_Admin_Page::init();
+	}
+);

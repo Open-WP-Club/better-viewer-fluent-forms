@@ -26,8 +26,8 @@ class CFS_Config {
 				continue;
 			}
 
-			$columns  = isset( $config['columns'] ) && is_array( $config['columns'] ) ? $config['columns'] : array();
-			$sections = isset( $config['sections'] ) && is_array( $config['sections'] ) ? $config['sections'] : array();
+			$columns           = isset( $config['columns'] ) && is_array( $config['columns'] ) ? $config['columns'] : array();
+			$sections          = isset( $config['sections'] ) && is_array( $config['sections'] ) ? $config['sections'] : array();
 			$valid[ $form_id ] = array(
 				'id'             => $form_id,
 				'title'          => isset( $config['title'] ) ? sanitize_text_field( $config['title'] ) : sprintf( __( 'Form #%d', 'client-fluent-submissions' ), $form_id ),
@@ -48,15 +48,18 @@ class CFS_Config {
 	/** Sanitize the Settings API payload without storing presentation JSON. */
 	public static function sanitize_settings( $input ) {
 		$output = array();
-		if ( ! is_array( $input ) ) { return $output; }
+		if ( ! is_array( $input ) ) {
+			return $output; }
 		foreach ( $input as $key => $config ) {
-			if ( ! is_array( $config ) ) { continue; }
+			if ( ! is_array( $config ) ) {
+				continue; }
 			// WordPress runs this callback a second time, on the value it already
 			// returned, when the option is saved for the first time. That value is
 			// keyed by form ID and holds decoded arrays instead of the form's JSON.
 			$stored  = ! isset( $config['id'] ) && ( isset( $config['columns'] ) || isset( $config['sections'] ) );
 			$form_id = absint( $stored ? $key : ( $config['id'] ?? 0 ) );
-			if ( ! $form_id ) { continue; }
+			if ( ! $form_id ) {
+				continue; }
 			if ( $stored ) {
 				$columns  = is_array( $config['columns'] ?? null ) ? self::fields( $config['columns'] ) : array();
 				$sections = is_array( $config['sections'] ?? null ) ? self::sections( $config['sections'] ) : array();
@@ -103,7 +106,7 @@ class CFS_Config {
 	private static function sections( $sections ) {
 		$clean = array();
 		foreach ( $sections as $title => $fields ) {
-			$title = sanitize_text_field( $title );
+			$title  = sanitize_text_field( $title );
 			$fields = is_array( $fields ) ? self::fields( $fields ) : array();
 			if ( $title && $fields ) {
 				$clean[ $title ] = $fields;
