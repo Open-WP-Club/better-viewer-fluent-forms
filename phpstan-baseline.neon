@@ -1,0 +1,25 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to static method persist\(\) on an unknown class FluentForm\\App\\Models\\SubmissionMeta\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/submissions.php
+
+		-
+			message: '#^Call to static method where\(\) on an unknown class FluentForm\\App\\Models\\Submission\.$#'
+			identifier: class.notFound
+			count: 6
+			path: includes/submissions.php
+
+		-
+			message: '#^Call to static method where\(\) on an unknown class FluentForm\\App\\Models\\SubmissionMeta\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/submissions.php
+
+		-
+			message: '#^Call to static method whereIn\(\) on an unknown class FluentForm\\App\\Models\\SubmissionMeta\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/submissions.php
